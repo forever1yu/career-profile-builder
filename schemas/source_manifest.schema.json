@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SourceManifest",
+  "type": "object",
+  "required": ["manifest_version", "sources"],
+  "properties": {
+    "manifest_version": { "type": "integer", "const": 1 },
+    "privacy_class": { "type": "string", "enum": ["private", "internal", "public"] },
+    "user_confirmed": { "type": "boolean" },
+    "exclude_patterns": { "type": "array", "items": { "type": "string" } },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "source_type", "path"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "source_type": { "type": "string", "enum": ["git_project", "document_or_resume", "manual_fact", "job_description"] },
+          "path": { "type": "string" },
+          "project_name": { "type": "string" },
+          "read_scope": { "type": "array", "items": { "type": "string" } },
+          "exclude_patterns": { "type": "array", "items": { "type": "string" } },
+          "privacy_class": { "type": "string" },
+          "user_confirmed": { "type": "boolean" },
+          "participation": { "type": "string", "enum": ["VERIFIED", "USER_CONFIRMED", "PARTIAL", "UNKNOWN"] },
+          "authorship": { "type": "string", "enum": ["VERIFIED_DIRECT", "PARTIAL", "NOT_VERIFIED", "NOT_APPLICABLE"] },
+          "responsibility": {
+            "type": "object",
+            "properties": {
+              "status": { "type": "string" },
+              "statement": { "type": "string" }
+            },
+            "additionalProperties": true
+          },
+          "leadership": { "type": "boolean" },
+          "confirmed_facts": { "type": "array", "items": { "type": "string" } },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "statement": { "type": "string" },
+                "evidence_class": { "type": "string", "enum": ["source_evidenced", "derived", "user_confirmed"] },
+                "team_level": { "type": "boolean" }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

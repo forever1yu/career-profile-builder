@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ResumeSpec",
+  "type": "object",
+  "required": ["spec_version", "target_role", "project_bullets"],
+  "properties": {
+    "spec_version": { "type": "integer" },
+    "target_role": { "type": "string" },
+    "target_job_description": { "type": "string" },
+    "selected_projects": { "type": "array", "items": { "type": "object" } },
+    "selected_skills": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string" },
+    "experience_bullets": { "type": "array", "items": { "type": "object" } },
+    "project_bullets": { "type": "array", "items": { "type": "object" } },
+    "keyword_alignment": { "type": "array", "items": { "type": "object" } },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "template_id": { "type": "string" },
+    "output_format": { "type": "string", "enum": ["markdown"] }
+  },
+  "additionalProperties": true
+}

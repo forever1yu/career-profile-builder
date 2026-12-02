@@ -1,0 +1,7 @@
+interface:
+  display_name: "Career Profile Builder"
+  short_description: "Evidence-bounded career profile and resume builder"
+  default_prompt: "Use $career-profile-builder to extract project evidence into a traceable ledger and compose an evidence-backed, job-targeted resume."
+
+policy:
+  allow_implicit_invocation: true

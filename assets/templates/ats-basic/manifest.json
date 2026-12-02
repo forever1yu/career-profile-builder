@@ -1,0 +1,6 @@
+{
+  "template_id": "ats-basic",
+  "name": "ATS Basic",
+  "formats": ["markdown"],
+  "content_separation": true
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EvidenceEntry",
+  "type": "object",
+  "required": ["evidence_id", "source_id", "evidence_type", "extracted_fact", "verification_status", "claim_class"],
+  "properties": {
+    "evidence_id": { "type": "string" },
+    "source_id": { "type": "string" },
+    "source_path": { "type": ["string", "null"] },
+    "evidence_type": { "type": "string" },
+    "extracted_fact": { "type": "string" },
+    "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+    "verification_status": { "type": "string", "enum": ["VERIFIED", "USER_CONFIRMED", "PARTIAL", "UNVERIFIED", "CONFLICT"] },
+    "claim_class": { "type": "string", "enum": ["FACT", "DERIVED_FACT", "USER_CONFIRMED_CLAIM", "INFERENCE", "UNSUPPORTED_CLAIM"] },
+    "provenance": { "type": ["string", "null"] },
+    "optional_hash": { "type": ["string", "null"] },
+    "notes": { "type": ["string", "null"] },
+    "team_level": { "type": "boolean" },
+    "authorship_status": { "type": "string", "enum": ["VERIFIED_DIRECT", "PARTIAL", "NOT_VERIFIED", "NOT_APPLICABLE"] },
+    "responsibility_status": { "type": "string", "enum": ["VERIFIED_OWNER", "VERIFIED_CONTRIBUTOR", "USER_CONFIRMED_OWNER", "USER_CONFIRMED_CONTRIBUTOR", "PARTIAL", "UNKNOWN"] },
+    "project_participation_status": { "type": "string", "enum": ["VERIFIED", "USER_CONFIRMED", "PARTIAL", "UNKNOWN"] },
+    "capability_evidence_status": { "type": "string", "enum": ["STRONG", "MODERATE", "WEAK", "UNSUPPORTED"] },
+    "user_confirmation_status": { "type": "string", "enum": ["CONFIRMED", "NOT_CONFIRMED", "NOT_REQUIRED"] },
+    "claim_strength": { "type": "string", "enum": ["EXPOSURE", "CONTRIBUTION", "RESPONSIBILITY", "LEADERSHIP"] }
+  },
+  "additionalProperties": true
+}
