@@ -1,0 +1,14 @@
+{
+  "manifest_version": 1,
+  "privacy_class": "private",
+  "user_confirmed": true,
+  "exclude_patterns": [],
+  "sources": [{
+    "source_id": "synthetic-weather",
+    "source_type": "git_project",
+    "path": "examples/synthetic_fixture",
+    "project_name": "Synthetic Weather Pipeline",
+    "privacy_class": "private",
+    "user_confirmed": true
+  }]
+}

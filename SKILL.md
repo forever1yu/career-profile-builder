@@ -3,7 +3,7 @@ name: career-profile-builder
 description: Build and maintain an evidence-bounded career profile and targeted resumes from personal projects, documents, existing resumes, and manual facts. Extracts project evidence into a traceable ledger, merges a canonical master career profile, and composes template-separated resumes where every substantive claim is backed by an evidence reference and selects the strongest defensible wording. Use when creating, updating, or auditing a personal career profile or resume with verifiable evidence; do not use for one-off generic resume writing without an evidence ledger.
 metadata:
   short-description: Evidence-bounded career profile and resume builder
-  version: 1.1.0
+  version: 1.1.1
 ---
 
 # Career Profile Builder

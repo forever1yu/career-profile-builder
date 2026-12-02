@@ -4,7 +4,7 @@ Default: `READ_ONLY_SOURCE_ANALYSIS = YES`.
 
 ## Never ingest or copy
 
-- `.env`, `*.key`, `*.pem`, `credentials*`, `secrets*`, `token*`, `auth*`, `private_key*`
+- `.env`, `.env.*`, `*.key`, `*.pem`, `credentials*`, `secrets*`, `token*`, `auth*`, `private_key*`
 - `node_modules/`, `.venv/`, `venv/`, `__pycache__/`
 - `.git/objects/` and `.git` internals
 - large generated outputs and binary caches

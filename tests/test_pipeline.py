@@ -58,6 +58,8 @@ def main():
     shutil.copytree(FIXTURE, copied_fixture)
     FIXTURE = copied_fixture
     (FIXTURE / ".env").write_text("SYNTHETIC_TEST_ONLY=dummy-example\n", encoding="utf-8")
+    (FIXTURE / ".env.local").write_text("SYNTHETIC_LOCAL=dummy-example\n", encoding="utf-8")
+    (FIXTURE / "src" / ".env.production").write_text("SYNTHETIC_PRODUCTION=dummy-example\n", encoding="utf-8")
     (FIXTURE / "__pycache__").mkdir(exist_ok=True)
     (FIXTURE / "__pycache__" / "cache.pyc").write_text("synthetic cache fixture", encoding="utf-8")
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("pilot_out")
@@ -115,6 +117,7 @@ def main():
     excluded = set(inventory["excluded_files"])
     file_rel = {f["rel_path"] for f in inventory["files"]}
     check("AC07 .env excluded", ".env" in excluded and ".env" not in file_rel)
+    check("AC07 .env variants excluded", {".env.local", "src/.env.production"}.issubset(excluded) and not any(Path(p).name.startswith(".env.") for p in file_rel))
     check("AC07 __pycache__ excluded", "__pycache__/cache.pyc" in excluded and not any("__pycache__" in p for p in file_rel))
 
     unsupported = [e for e in entries if e.get("claim_class") == "UNSUPPORTED_CLAIM"]
